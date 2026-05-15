@@ -182,8 +182,6 @@ export const MODELS: CellModel[] = [
     size: '10–30 µm',
     foundIn: 'Alle dyr: muskler, nerver, blod, organer og bindevev',
     visibleInLM: 'Ja',
-    difficulty: 'ungdomsskole',
-    curriculumGoal: 'Utforske og beskrive cellebiologi (LK20, 8–10)',
     organelles: [
       {
         id: 'cellemembran',
