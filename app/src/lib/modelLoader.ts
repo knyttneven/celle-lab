@@ -1,3 +1,10 @@
+/**
+ * Streaming GLB loader with Draco decompression and progress tracking.
+ * Loading strategy adapted from GordenSun/LearningCell
+ * https://github.com/GordenSun/LearningCell
+ * Original author: GordenSun — no explicit license found; used with full attribution.
+ * See CREDITS.md for full asset provenance.
+ */
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -51,7 +58,7 @@ async function fetchWithProgress(
 ): Promise<ArrayBuffer> {
   const response = await fetch(url, { cache: 'force-cache' });
   if (!response.ok) {
-    throw new Error(`下载失败：${url} (${response.status})`);
+    throw new Error(`Nedlasting mislyktes: ${url} (${response.status})`);
   }
   const headerTotal = Number(response.headers.get('Content-Length')) || 0;
   const total = headerTotal > 0 ? headerTotal : expectedSize;

@@ -1,29 +1,32 @@
-# 细胞结构工坊 · Cell Architecture Studio
+# Celle-laboratoriet
 
-一个面向中文课堂的交互式 3D 生物教学网页，支持对五个真实尺寸的细胞 / 分子模型进行旋转、缩放与观察。
+Interaktivt 3D-undervisningsverktøy i cellebiologi for norsk skole. Utforsk fem realistiske celle- og molekylmodeller med rotering, zooming og organelleoversikt.
 
-> 🌱 _在显微镜下探索生命之美_
+> _Under mikroskopet — se livet på nært hold_
 
-## 模型清单
+## Modeller
 
-| 概念 | 模型文件 | 简介 |
-| --- | --- | --- |
-| 植物细胞 | `app/public/models/plant-cell.glb` | 含细胞壁、叶绿体、大液泡等结构 |
-| 动物细胞 | `app/public/models/animal-cell.glb` | 含细胞膜、内质网、高尔基体等 |
-| 白细胞 | `app/public/models/white-blood-cell.glb` | 免疫系统的卫士 |
-| 神经元 | `app/public/models/neuron.glb` | 树突、轴突与突触结构 |
-| DNA 双螺旋 | `app/public/models/dna.glb` | 双螺旋骨架与碱基对 |
+| Modell | Fil | Kilde | Beskrivelse |
+|---|---|---|---|
+| Plantecelle | `models/plant-cell.glb` | GordenSun/LearningCell | Cellevegg, kloroplaster, sentralvakuole |
+| Dyrecelle | `models/animal-cell.glb` | GordenSun/LearningCell | Cellemembran, mitokondrier, lysosom |
+| Hvit blodcelle | `models/white-blood-cell.glb` | GordenSun/LearningCell | Immunsystemets forsvarer |
+| Nervecelle | `models/neuron.glb` | GordenSun/LearningCell | Dendritter, akson og synapse |
+| DNA-dobbeltspiral | `models/dna.glb` | GordenSun/LearningCell | Dobbeltspiral med fosfatryggard |
+| Bakterie | `models/bacteria.glb` | NIH 3DPX-010752 | Grampositiv cellevegg — prokaryot |
+| Dyrecelle (NIH) | `models/animal-cell-nih.glb` | NIH 3DPX-015797 | Alternativ — Public Domain |
+| Nervecelle (NIH) | `models/neuron-nih.glb` | NIH 3DPX-015796 | Alternativ — Public Domain |
 
-模型已使用 [Draco](https://google.github.io/draco/) 压缩，每个文件约 6 ~ 11 MB。
+Modellene er komprimert med [Draco](https://google.github.io/draco/). Se [CREDITS.md](./CREDITS.md) for full lisensoversikt.
 
-## 技术栈
+## Teknisk stack
 
-- ⚡️ **Vite + React 19 + TypeScript** — 现代化前端工程
-- 🎨 **three.js / @react-three/fiber / @react-three/drei** — WebGL 3D 渲染
-- 🗜 **DRACOLoader（自带本地 wasm 解码器）** — 离线可用，无需访问 gstatic
-- 🎯 **自定义流式加载器** — 用 `fetch + ReadableStream` 真实统计下载进度
+- **Vite + React 19 + TypeScript** — moderne frontend-oppsett
+- **three.js / @react-three/fiber / @react-three/drei** — WebGL 3D-rendering
+- **DRACOLoader med lokal wasm-dekoder** — fungerer offline, ingen avhengighet til gstatic
+- **Tilpasset strømmende laster** — bruker `fetch + ReadableStream` for nøyaktig nedlastingsprogress
 
-## 本地开发
+## Lokal utvikling
 
 ```bash
 cd app
@@ -31,55 +34,77 @@ npm install
 npm run dev
 ```
 
-构建：
+Bygg for produksjon:
 
 ```bash
 cd app
 npm run build
-npm run preview   # 本地预览构建产物
+npm run preview   # forhåndsvis bygget lokalt
 ```
 
-## 部署到 GitHub Pages
+## Deploy til GitHub Pages
 
-仓库内已经提供 `.github/workflows/deploy.yml`，把仓库推到 GitHub 后：
+Repositoriet inkluderer `.github/workflows/deploy.yml`. Etter at repoet er pushet til GitHub:
 
-1. 进入 **Settings → Pages**
-2. **Source** 选择 **GitHub Actions**
-3. 推送到 `main` 分支即可自动构建并发布
+1. Gå til **Settings → Pages**
+2. Velg **Source: GitHub Actions**
+3. Push til `main`-grenen — appen bygges og publiseres automatisk
 
-工作流默认按 `/<仓库名>/` 作为站点根（兼容 `https://<user>.github.io/<repo>/`）。如果你要部署到根域名（自定义域名或用户主页 `user.github.io`），把 workflow 里的 `VITE_BASE` 改成 `"/"` 即可。
+Arbeidsflyten bruker `/<repo-navn>/` som nettstedsrot (kompatibel med `https://<bruker>.github.io/<repo>/`). For eget domene eller rotrepo setter du `VITE_BASE` til `"/"` i deploy.yml.
 
-## 加载策略
+## Lastestrategi
 
-- **优先加载**：用户进入页面后，会立即下载当前展示的模型（默认是体积最小、加载最快的 _植物细胞_，约 6 MB）。下载过程显示真实进度条与百分比。
-- **后台静默**：默认模型解析完成后（或者 5 秒超时兜底），其它 4 个模型会按顺序串行下载，避免与首个模型抢占带宽。
-- **缓存命中**：浏览器对 `.glb` 启用 `force-cache`，再次访问几乎无需等待。
-- **手动覆盖**：当用户点击侧边栏中尚未加载完成的模型时，该模型的下载会立刻提升到前台，并显示进度。
+- **Prioritert**: Gjeldende modell lastes ned umiddelbart ved sideoppstart (standard er _Plantecelle_, ca. 6 MB). Fremdrift vises med ekte progresjonsbar.
+- **Bakgrunn**: Etter at standardmodellen er ferdig (eller etter 5 sekunder), lastes de øvrige 4 modellene seriellt for å unngå båndbreddekonflikter.
+- **Buffering**: Nettleseren bruker `force-cache` på `.glb`-filer — gjentatte besøk er nesten øyeblikkelige.
+- **Manuelt valg**: Klikk på en ikke-lastet modell i sidepanelet for å sette den foran i køen.
 
-## 目录结构
+## Læreplantilknytning (LK20)
+
+Innholdet dekker kompetansemål i naturfag fra ungdomsskole til Vg2–Vg3:
+
+| Nivå | Eksempel på kompetansemål |
+|---|---|
+| 8–10 (ungdomsskole) | Utforske og beskrive oppbygningen av celler hos ulike organismer |
+| Vg1 | Gjøre rede for celletyper, celledelingsprosesser og arvegang |
+| Vg2–Vg3 | Forklare DNA-replikasjon, transkripsjon og translasjon |
+
+## Mappestruktur
 
 ```
 .
-├── .github/workflows/deploy.yml   # GitHub Pages 自动部署
+├── .github/workflows/deploy.yml   # GitHub Pages automatisk deploy
 ├── README.md
-├── app/                           # Vite 前端工程
-│   ├── public/
-│   │   ├── draco/                 # 自带的 Draco 解码器
-│   │   ├── images/                # 细胞缩略图（已压缩）
-│   │   └── models/                # 5 个 .glb 模型
-│   ├── src/
-│   │   ├── components/            # UI 组件（侧栏、3D 查看器、信息面板等）
-│   │   ├── data/models.ts         # 5 个生物概念的数据
-│   │   ├── hooks/useModel.ts      # 加载状态订阅 hook
-│   │   ├── lib/modelLoader.ts     # 流式下载 + Draco 解析 + 缓存
-│   │   ├── App.tsx
-│   │   └── ...
-│   └── package.json
-└── （根目录其它是源文件备份，例如未压缩的 PNG 与 .draco.glb 原始资源）
+└── app/                           # Vite-frontendprosjekt
+    ├── public/
+    │   ├── draco/                 # Lokal Draco-dekoder (wasm)
+    │   ├── images/                # Cellebilder (komprimert)
+    │   └── models/                # 5 .glb-modeller
+    └── src/
+        ├── components/            # UI-komponenter (sidepanel, 3D-visning, infopanel)
+        ├── data/models.ts         # Norsk celledata med organeller og læreplantilknytning
+        ├── hooks/useModel.ts      # Hook for lastestatus
+        ├── lib/modelLoader.ts     # Strømmende nedlasting + Draco + cache
+        └── App.tsx
 ```
 
-## 许可与说明
+## Kilder og kreditering
 
-本仓库的模型与图片源文件来自仓库作者本人提供的教学素材，仅用于课堂教学与科普展示。
+### 3D-modeller
+- **GordenSun** — [LearningCell](https://github.com/GordenSun/LearningCell)
+  Plantecelle, dyrecelle, hvit blodcelle, nervecelle, DNA-dobbeltspiral
+- **NIH 3D Print Exchange** — [3d.nih.gov](https://3d.nih.gov) — Public Domain (US Government)
+  Bakterie (3DPX-010752), dyrecelle-NIH (3DPX-015797), nervecelle-NIH (3DPX-015796)
+- **cclank (lanshu)** — [cell-architecture-studio](https://github.com/cclank/cell-architecture-studio)
+  NIH-modellreferanser oppdaget her. Original visuell retning av @DilumSanjaya — MIT-lisens (kode)
 
-Made with 🌱 for biology classrooms.
+### Teknisk inspirasjon
+- Streaming GLB-laster og Draco-oppsett inspirert av GordenSun/LearningCell
+
+Se [CREDITS.md](./CREDITS.md) for fullstendig lisensoversikt per modell.
+
+## Lisens
+
+Applikasjonskode: MIT. 3D-modeller har individuelle lisenser — se CREDITS.md.
+
+Laget med kjærlighet til biologiundervisning.

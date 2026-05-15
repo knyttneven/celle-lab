@@ -57,6 +57,7 @@ export function ModelViewer({ model }: Props) {
             autoRotate={false}
             initialRotationY={model.defaultRotationY}
             displayScale={model.displayScale}
+            accentColor={model.accent}
           />
         )}
 
@@ -80,18 +81,15 @@ export function ModelViewer({ model }: Props) {
         />
       </Canvas>
 
-      {/* 浮层标题（左上） */}
       <div className="overlay-heading">
-        <h2 className="overlay-title">{model.name}</h2>
+        <h2 className="overlay-title">{model.nameNo}</h2>
         <p className="overlay-sub">{model.subtitle}</p>
       </div>
 
-      {/* 浮层提示（弱化为左下角的灰色细字） */}
       <p className="overlay-tip" aria-hidden="true">
-        拖拽旋转 · 滚轮缩放 · 右键平移
+        Dra for å rotere · Scroll for å zoome · Høyreklikk for å panorere
       </p>
 
-      {/* 浮层工具栏（底部居中） */}
       <div className="overlay-toolbar">
         <button
           type="button"
@@ -99,11 +97,11 @@ export function ModelViewer({ model }: Props) {
           onClick={() => setAutoRotate((v) => !v)}
         >
           <RotateIcon />
-          {autoRotate ? '暂停旋转' : '自动旋转'}
+          {autoRotate ? 'Stopp rotasjon' : 'Auto-roter'}
         </button>
         <button type="button" className="tool-btn" onClick={handleReset}>
           <ResetIcon />
-          复位视角
+          Tilbakestill visning
         </button>
       </div>
 
@@ -111,7 +109,7 @@ export function ModelViewer({ model }: Props) {
         <ProgressOverlay
           progress={progress}
           status={status}
-          modelName={model.name}
+          modelName={model.nameNo}
           error={entry?.error}
         />
       )}

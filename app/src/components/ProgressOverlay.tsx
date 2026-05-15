@@ -8,11 +8,11 @@ interface Props {
 }
 
 const STATUS_TEXT: Record<LoadStatus, string> = {
-  idle: '准备中…',
-  downloading: '正在下载模型…',
-  parsing: '正在解析几何体…',
-  done: '加载完成',
-  error: '加载失败',
+  idle: 'Gjør klar…',
+  downloading: 'Laster ned modell…',
+  parsing: 'Tolker geometri…',
+  done: 'Innlasting fullført',
+  error: 'Innlasting mislyktes',
 };
 
 export function ProgressOverlay({ progress, status, modelName, error }: Props) {
@@ -24,7 +24,7 @@ export function ProgressOverlay({ progress, status, modelName, error }: Props) {
           <CellRing />
         </div>
         <div className="progress-headline">
-          正在为你准备 <strong>{modelName}</strong>
+          Forbereder <strong>{modelName}</strong>…
         </div>
         <div className="progress-bar">
           <div
@@ -38,7 +38,7 @@ export function ProgressOverlay({ progress, status, modelName, error }: Props) {
         </div>
         {status === 'error' && (
           <div className="progress-error">
-            {(error as Error | undefined)?.message ?? '请刷新页面再试一次。'}
+            {(error as Error | undefined)?.message ?? 'Prøv å laste siden på nytt.'}
           </div>
         )}
       </div>

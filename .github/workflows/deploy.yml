@@ -35,8 +35,8 @@ jobs:
         run: npm ci
 
       - name: Build
-        # 构建时使用 /<仓库名>/ 作为站点根，兼容 user.github.io/<repo>/ 部署形态。
-        # 如果你部署到自定义域名或 user.github.io 根仓库，把 VITE_BASE 改成 "/" 即可。
+        # Bruker /<repo-navn>/ som nettstedsrot for user.github.io/<repo>/-deploy.
+        # For eget domene eller rotrepo, sett VITE_BASE til "/" i stedet.
         run: |
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
           VITE_BASE="/${REPO_NAME}/" npm run build

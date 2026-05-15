@@ -9,11 +9,11 @@ interface Props {
 
 export function Sidebar({ models, activeId, onSelect }: Props) {
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" aria-label="Velg celletype">
       <div className="sidebar-section">
         <header className="sidebar-header">
           <span className="dot" />
-          细 胞 类 型
+          C E L L E T Y P E
         </header>
         <ul className="cell-list">
           {models.map((m) => (
@@ -58,16 +58,16 @@ function CellItem({
         style={{ '--accent': model.accent } as React.CSSProperties}
       >
         <div className="cell-thumb">
-          <img src={model.imageUrl} alt={model.name} loading="lazy" />
-          {active && <span className="badge">当前</span>}
+          <img src={model.imageUrl} alt={model.nameNo} loading="lazy" />
+          {active && <span className="badge">Aktiv</span>}
         </div>
         <div className="cell-meta">
-          <div className="cell-name">{model.name}</div>
+          <div className="cell-name">{model.nameNo}</div>
           <div className="cell-sub">{model.subtitle}</div>
           <div className="cell-status">
             {downloaded && (
               <span className="status-chip ok">
-                <Check /> 已就绪
+                <Check /> Klar
               </span>
             )}
             {downloading && (
@@ -78,7 +78,7 @@ function CellItem({
                 {percent}%
               </span>
             )}
-            {queued && <span className="status-chip idle">排队中</span>}
+            {queued && <span className="status-chip idle">Venter</span>}
           </div>
         </div>
       </button>

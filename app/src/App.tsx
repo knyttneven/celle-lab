@@ -3,6 +3,7 @@ import { DEFAULT_MODEL_ID, MODELS } from './data/models';
 import { Sidebar } from './components/Sidebar';
 import { ModelViewer } from './components/ModelViewer';
 import { InfoPanel } from './components/InfoPanel';
+import { CreditsButton } from './components/Credits/Credits';
 import { getLoadEntry, loadModel, preloadModel } from './lib/modelLoader';
 import './app.css';
 
@@ -13,10 +14,7 @@ function App() {
     [activeId]
   );
 
-  // 启动加载编排：
-  //   1. 立刻启动默认模型的下载（也由 ModelViewer 内的 useModel 触发，这里做兜底）；
-  //   2. 等默认模型解析完成（或 5s 超时）后，按顺序串行预加载其它模型，
-  //      避免多个 ~10MB 文件同时下载抢占带宽。
+  // Last inn standardmodellen med en gang, forhåndslast resten seriellt etter 5s eller ferdig.
   useEffect(() => {
     let cancelled = false;
 
@@ -58,12 +56,13 @@ function App() {
       cancelled = true;
       clearTimeout(timer);
     };
-    // 仅在挂载时触发，用户后续切换模型不会重启队列
+    // Kjøres bare ved montering — modellbytte starter ikke køen på nytt
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <div className="app-shell">
+      <a href="#main-content" className="skip-link">Hopp til innhold</a>
       <header className="topbar">
         <div className="brand">
           <div className="brand-mark" aria-hidden="true">
@@ -84,25 +83,26 @@ function App() {
             </svg>
           </div>
           <div>
-            <h1 className="brand-title">细胞结构工坊</h1>
+            <h1 className="brand-title">Celle-laboratoriet</h1>
             <p className="brand-tagline">
-              <span className="brand-pen">在显微镜下探索生命之美</span>
+              <span className="brand-pen">Under mikroskopet — se livet på nært hold</span>
               <span className="brand-sep">·</span>
-              <span>Cell Architecture Studio</span>
+              <span>Norsk cellebiologi i 3D</span>
             </p>
           </div>
         </div>
         <div className="topbar-meta">
-          <span className="meta-pill">教学版 v1.0</span>
-          <span className="meta-text">支持 3D 旋转 · 中文教学</span>
+          <span className="meta-pill">norsk v1.0</span>
+          <span className="meta-text">3D-rotasjon · Biologi på norsk</span>
         </div>
       </header>
 
-      <main className="layout">
+      <main id="main-content" className="layout">
         <Sidebar models={MODELS} activeId={activeId} onSelect={setActiveId} />
 
         <section
           className="stage"
+          aria-label={`3D-visning av ${activeModel.nameNo}`}
           style={{ '--accent': activeModel.accent } as React.CSSProperties}
         >
           <ModelViewer key={activeModel.id} model={activeModel} />
@@ -112,7 +112,8 @@ function App() {
       </main>
 
       <footer className="footer">
-        <span>© {new Date().getFullYear()} 细胞结构工坊 · 用于课堂教学与科普展示</span>
+        <span>© {new Date().getFullYear()} Celle-laboratoriet · Til bruk i undervisning og formidling</span>
+        <CreditsButton />
       </footer>
     </div>
   );
